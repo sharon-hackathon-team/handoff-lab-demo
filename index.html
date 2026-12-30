@@ -97,7 +97,11 @@ function fieldView(task,f,result){
  const sel=e("select");sel.setAttribute("aria-label",task.name+" "+label.textContent+" decision");
  sel.append(new Option("Leave unresolved",""));for(const [key,v] of candidates)sel.append(new Option(v.value+" · L"+v.sources.map(s=>s.line).join(", L"),key));
  const c=choices.get(task.key)||{};sel.value=c[f]||"";
- sel.addEventListener("change",()=>{const x=choices.get(task.key)||{};x[f]=sel.value;choices.set(task.key,x);render();const next=document.querySelector('select[aria-label="'+CSS.escape(task.name+" "+label.textContent+" decision")+'"]');if(next)next.focus();});
+ sel.addEventListener("change",()=>{const selection=sel.value,x=choices.get(task.key)||{};x[f]=selection;choices.set(task.key,x);render();const next=document.querySelector('select[aria-label="'+CSS.escape(task.name+" "+label.textContent+" decision")+'"]');if(next)next.focus();
+ const ready=$("ready").textContent,blocked=$("blocked").textContent;
+ const decision=selection?label.textContent+" selected: "+candidates.get(selection).value:label.textContent+" left unresolved";
+ $("status").textContent=task.name+" — "+decision+". "+ready+" ready task"+(ready==="1"?"":"s")+"; "+blocked+(blocked==="1"?" needs decision.":" need decisions.");
+ });
  box.append(sel);
  }
  if(candidates.size){const d=e("details");d.append(e("summary","Source evidence ("+[...candidates.values()].reduce((n,v)=>n+v.sources.length,0)+")"));
