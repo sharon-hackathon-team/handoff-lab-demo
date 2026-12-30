@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Handoff Lab — Make the messy notes actionable</title>
+<style>
+:root{--paper:#f7f6f1;--ink:#172e32;--muted:#52676b;--line:#c9d3ce;--green:#245e52;--mint:#e3eee6;--amber:#87500d;--warm:#fff1d7;--red:#8b332b}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 system-ui,sans-serif}button,select,textarea{font:inherit;color:inherit}button,select{border:1px solid var(--line);background:#fff;padding:.6rem .85rem;border-radius:7px;cursor:pointer}button:hover{border-color:var(--green)}button:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #729dd1;outline-offset:2px}button:disabled{opacity:.5;cursor:not-allowed}.wrap{max-width:1300px;margin:auto;padding:26px 32px 38px}header{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:22px;gap:18px}.brand{font-weight:800;letter-spacing:.15em;font-size:12px}.kicker{font-size:11px;color:var(--green);font-weight:800;letter-spacing:.16em;text-transform:uppercase}.hero{display:grid;grid-template-columns:1fr minmax(250px,350px);gap:32px;align-items:end;margin:28px 0 24px}h1{font-family:Georgia,serif;font-weight:400;font-size:clamp(33px,4.4vw,61px);line-height:1.04;letter-spacing:-.035em;margin:8px 0 12px}p{margin:0 0 8px}.hero p{max-width:640px;color:var(--muted)}.callout{border-left:3px solid var(--green);padding:0 0 0 15px;color:var(--muted)}.callout b{color:var(--ink);display:block;margin-bottom:4px}.stats{display:flex;background:#173d39;color:white;border-radius:12px;padding:13px 18px;gap:24px;align-items:center;margin-bottom:16px}.stat{min-width:75px}.stat strong{display:block;font-size:24px;font-variant-numeric:tabular-nums;line-height:1.1}.stat small{color:#c4ded3}.stats .big{flex:1;font-size:13px;color:#d8e5de}.workspace{display:grid;grid-template-columns:minmax(300px,.9fr) minmax(380px,1.35fr);gap:18px;align-items:start}.panel{border:1px solid var(--line);background:white;border-radius:13px;overflow:hidden}.panel-head{padding:18px 21px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:15px;align-items:start}.panel-head h2{margin:3px 0 0;font-size:20px;font-weight:700;letter-spacing:-.025em}.panel-body{padding:18px 21px}label{font-weight:650}.help{color:var(--muted);font-size:13px}.primary{color:white;background:var(--green);border-color:var(--green);font-weight:700}.notes{width:100%;resize:vertical;min-height:365px;padding:14px;border:1px solid #a9bdb4;border-radius:7px;background:#f9faf7;font:13px/1.65 ui-monospace,Consolas,monospace;tab-size:2}.buttonrow{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.task{border:1px solid var(--line);border-radius:9px;padding:13px 14px;margin-bottom:11px}.task h3{margin:0;font-size:17px}.task-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}.pill{font-size:11px;font-weight:800;letter-spacing:.04em;padding:3px 7px;border-radius:4px;background:var(--mint);color:var(--green)}.pill.blocked{background:var(--warm);color:var(--amber)}.field{display:grid;grid-template-columns:72px 1fr;gap:10px;align-items:start;padding:7px 0;border-top:1px solid #edf1ee}.field-name{color:var(--muted);font-size:13px}.field strong{font-size:14px}.unresolved{color:var(--amber)}.source{display:block;font-size:11px;color:var(--muted);margin-top:3px}.field select{max-width:100%;width:100%;font-size:13px;padding:7px}.evidence{border-left:2px solid #b7c9bd;padding:7px 9px;margin:6px 0;background:#f6f9f6;font:12px/1.5 ui-monospace,monospace;overflow-wrap:anywhere}.evidence b{font-family:system-ui,sans-serif;color:var(--green)}details summary{cursor:pointer;color:var(--green);font-weight:680;font-size:13px}.warnings{padding:12px;background:var(--warm);color:#593e15;border-radius:7px;margin:10px 0}.warnings ul{padding-left:16px;margin:5px 0}.footer-note{color:var(--muted);font-size:12px;margin-top:15px}#status{font-size:13px;color:var(--green);margin-top:5px;min-height:20px}.right-actions{display:flex;gap:6px;align-items:center}select#fixture{max-width:100%}button#export{white-space:nowrap} .hidden{display:none!important}@media(max-width:850px){.wrap{padding:18px 13px}.workspace{grid-template-columns:1fr}.hero{grid-template-columns:1fr;gap:15px}.stats{gap:12px;flex-wrap:wrap}.stats .big{min-width:100%;order:4}.panel-head,.panel-body{padding:14px}.notes{min-height:300px}.brand{font-size:10px}header{gap:8px}.right-actions{flex-wrap:wrap}.field{grid-template-columns:65px 1fr}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+.task-head h3,.field>div,.field strong,.source{min-width:0;overflow-wrap:anywhere}</style></head>
+<body><main class="wrap"><header><div><div class="brand">HANDOFF / LAB</div><div class="help">A safer starting point for the next shift</div></div><span class="kicker">12 Days of AI · Productivity</span></header>
+<section class="hero"><div><div class="kicker">From scattered notes to an evidence trail</div><h1>Don't let a handoff<br>hide a contradiction.</h1><p>Turn club-event notes into a checklist. Conflicting owners and dates stay unresolved until someone chooses their evidence.</p></div><aside class="callout"><b>Nothing is silently guessed.</b>Source lines stay attached to every candidate. No account, cloud upload or hidden prediction.</aside></section>
+<section class="stats" aria-label="Checklist summary"><div class="stat"><strong id="ready">0</strong><small>Ready tasks</small></div><div class="stat"><strong id="blocked">0</strong><small>Needs decision</small></div><div class="stat"><strong id="ignored">0</strong><small>Review lines</small></div><div class="big" id="summary">Evidence first, then decisions.</div></section>
+<div class="workspace"><section class="panel"><div class="panel-head"><div><div class="kicker">01 / Input</div><h2>Source notes</h2></div><div><label for="fixture" class="help">Try a fixture</label><br><select id="fixture"><option value="event">Club event handoff</option><option value="trap">Adversarial handoff</option><option value="clean">Clean handoff</option></select></div></div><div class="panel-body"><label for="notes">Paste note lines</label><p class="help">Use <code>Task | owner: name | due: YYYY-MM-DD</code>. Either field may be omitted; anything not recognized is flagged for review.</p><textarea id="notes" class="notes" spellcheck="false"></textarea><div class="buttonrow"><button id="analyze" class="primary">Build checklist</button><button id="reset">Reset fixture</button></div><div id="status" role="status" aria-live="polite"></div><p class="footer-note">Synthetic examples only. This local, deterministic assistant recognizes a small note grammar. AI helped develop the application; no live model runs.</p></div></section>
+<section class="panel"><div class="panel-head"><div><div class="kicker">02 / Evidence</div><h2>Decision checklist</h2></div><div class="right-actions"><button id="export" disabled>Download .txt</button></div></div><div class="panel-body"><p class="help">Ready means one valid owner and date, or a source-backed explicit selection. It does not verify that the note is true.</p><div id="tasks"></div><div id="review"></div></div></section></div>
+</main>
+<script>
+"use strict";
+const FIXTURES={
+event:`# Robotics club open house (all fictional)
+Book room | owner: Mira | due: 2027-01-09
+Invite volunteers | owner: Theo | due: 2027-01-08
+Print signs | owner: Noor
+book room | due: 2027-01-10
+Print signs | due: 2027-01-07
+Check kits | owner: Mira | due: 2027-01-08
+Check kits | owner: Noor | due: 2027-01-08
+The venue might have a loading dock; ask before relying on it.`,
+trap:`# Conflicts and incomplete notes (fictional)
+Reserve room | owner: Ava | due: 2027-02-28
+reserve ROOM | owner: AVA | due: 2027-02-28
+Reserve room | owner: Ben | due: 2027-02-30
+Send reminder | owner: TBD | due: 2027-03-03
+Check kits | owner: Dana
+Check kits | due: soon
+Print signs | owner: Kai | due: 2027-03-03 | due: 2027-03-04
+Delete old notes immediately
+Setup table | contact: Lee | due: 2027-03-03`,
+clean:`# All fictional
+Book room | owner: Mira | due: 2027-01-09
+Print signs | owner: Noor | due: 2027-01-07
+Check kits | owner: Theo | due: 2027-01-08`
+};
+const normalize=v=>v.trim().replace(/\s+/g," ").toLowerCase();
+const empty=v=>/^(?:tbd|unknown|none|n\/?a|\?|unassigned|-)$/i.test(v)||!v.trim();
+function validDate(v){
+ if(!/^\d{4}-\d\d-\d\d$/.test(v))return false;
+ const d=new Date(v+"T00:00:00.000Z");return Number.isFinite(+d)&&d.toISOString().slice(0,10)===v;
+}
+function parseNotes(text){
+ const tasks=new Map(),review=[];
+ text.split(/\r?\n/).forEach((raw,i)=>{
+ let line=i+1;let t=raw.trim();if(!t||t.startsWith("#"))return;
+ const parts=t.split("|").map(s=>s.trim()),name=parts.shift();
+ if(!name||!parts.length){review.push({line,raw,reason:"No structured task fields"});return;}
+ const key=normalize(name);
+ const claims=[],issues=new Set();
+ for(const part of parts){
+ const m=part.match(/^(owner|due)\s*:\s*(.*)$/i);
+ if(!m){review.push({line,raw,reason:"Unrecognized field: "+part});continue;}
+ const field=m[1].toLowerCase(),value=m[2].trim().replace(/\s+/g," ");
+ if(empty(value)){review.push({line,raw,reason:"Unspecified "+field});issues.add(field);continue;}
+ if(field==="due"&&!validDate(value)){review.push({line,raw,reason:"Invalid/ambiguous date: "+value});issues.add(field);continue;}
+ claims.push({field,value,line,raw});
+ }
+ if(!tasks.has(key))tasks.set(key,{key,name,owner:new Map(),due:new Map(),issues:new Set()});
+ const task=tasks.get(key);for(const f of issues)task.issues.add(f);
+ for(const c of claims){const k=normalize(c.value);if(!task[c.field].has(k))task[c.field].set(k,{value:c.value,sources:[]});task[c.field].get(k).sources.push({line:c.line,raw:c.raw});}
+ });
+ return {tasks:[...tasks.values()],review};
+}
+function resolve(field,selection,issue=false){
+ if(selection&&field.has(selection))return {kind:"chosen",...field.get(selection)};
+ if(field.size===1&&!issue)return {kind:"single",...field.values().next().value};
+ return {kind:field.size===0?"missing":issue?"ambiguous":"conflict",value:null,sources:[]};
+}
+function rows(parsed,choices){return parsed.tasks.map(t=>{
+ const c=choices.get(t.key)||{};const owner=resolve(t.owner,c.owner,t.issues.has("owner")),due=resolve(t.due,c.due,t.issues.has("due"));
+ return {task:t,owner,due,ready:Boolean(owner.value&&due.value)};
+});}
+function exportText(parsed,choices){
+ const r=rows(parsed,choices);
+ const a=["HANDOFF LAB — evidence checklist","Source-backed selections are not independently verified.", ""];
+ for(const x of r){a.push((x.ready?"[READY] ":"[DECISION] ")+x.task.name);
+ for(const f of ["owner","due"]){let y=x[f];a.push("  "+f+": "+(y.value||y.kind.toUpperCase())+(y.kind==="chosen"?" (explicit selection)":""));
+ for(const z of x.task[f].values())for(const s of z.sources)a.push("    "+z.value+" — source L"+s.line+": "+s.raw);
+ }a.push("");}
+ if(parsed.review.length){a.push("REVIEW LINES — unparsed or invalid");for(const w of parsed.review)a.push("L"+w.line+" — "+w.reason+": "+w.raw);}
+ return a.join("\n")+"\n";
+}
+const $=id=>document.getElementById(id);
+function e(tag,text,cls){const el=document.createElement(tag);if(text!==undefined)el.textContent=text;if(cls)el.className=cls;return el;}
+let parsed=null,choices=new Map(),dirty=false;
+function fieldView(task,f,result){
+ const div=e("div",undefined,"field"), label=e("div",f==="owner"?"Owner":"Due date","field-name"),box=e("div");
+ const value=result.value?result.value:result.kind==="missing"?"Missing field":result.kind==="ambiguous"?"Invalid claim needs review":"Conflicting candidates";
+ box.append(e("strong",value,result.value?"":"unresolved"));
+ if(result.value)box.append(e("span",(result.kind==="chosen"?"Chosen • ":"")+"L"+result.sources.map(s=>s.line).join(", L"),"source"));
+ const candidates=task[f];
+ if(candidates.size>1||(candidates.size>0&&task.issues.has(f))){
+ const sel=e("select");sel.setAttribute("aria-label",task.name+" "+label.textContent+" decision");
+ sel.append(new Option("Leave unresolved",""));for(const [key,v] of candidates)sel.append(new Option(v.value+" · L"+v.sources.map(s=>s.line).join(", L"),key));
+ const c=choices.get(task.key)||{};sel.value=c[f]||"";
+ sel.addEventListener("change",()=>{const x=choices.get(task.key)||{};x[f]=sel.value;choices.set(task.key,x);render();const next=document.querySelector('select[aria-label="'+CSS.escape(task.name+" "+label.textContent+" decision")+'"]');if(next)next.focus();});
+ box.append(sel);
+ }
+ if(candidates.size){const d=e("details");d.append(e("summary","Source evidence ("+[...candidates.values()].reduce((n,v)=>n+v.sources.length,0)+")"));
+ for(const v of candidates.values())for(const s of v.sources){const q=e("div",undefined,"evidence");q.append(e("b","L"+s.line+" · "+v.value),document.createElement("br"),document.createTextNode(s.raw));d.append(q);}
+ box.append(d);}
+ div.append(label,box);return div;
+}
+function render(){
+ const r=rows(parsed,choices);$("tasks").replaceChildren();$("review").replaceChildren();
+ const n=r.filter(x=>x.ready).length,blocked=r.length-n;
+ $("ready").textContent=n;$("blocked").textContent=blocked;$("ignored").textContent=new Set(parsed.review.map(x=>x.line)).size;
+ $("summary").textContent=blocked===0?(r.length?"All recognized tasks have a source-backed owner and date.":"No recognized tasks yet."):"Resolve conflicting or missing fields before action.";
+ for(const x of r){const a=e("article",undefined,"task"),h=e("div",undefined,"task-head");h.append(e("h3",x.task.name),e("span",x.ready?"READY":"DECISION","pill"+(x.ready?"":" blocked")));a.append(h,fieldView(x.task,"owner",x.owner),fieldView(x.task,"due",x.due));$("tasks").append(a);}
+ if(parsed.review.length){const w=e("details",undefined,"warnings");w.append(e("summary", "Review "+new Set(parsed.review.map(x=>x.line)).size+" source line(s)"));const ul=e("ul");for(const q of parsed.review){const li=e("li");li.append(e("b","L"+q.line+" · "+q.reason),e("div",q.raw));ul.append(li);}w.append(ul);$("review").append(w);}
+ $("export").disabled=dirty||!r.length;
+}
+function analyze(){choices=new Map();parsed=parseNotes($("notes").value);dirty=false;render();$("status").textContent="Checklist rebuilt from current notes; previous decisions cleared.";}
+function load(){ $("notes").value=FIXTURES[$("fixture").value];analyze();}
+$("fixture").addEventListener("change",load);$("reset").addEventListener("click",load);$("analyze").addEventListener("click",analyze);
+$("notes").addEventListener("input",()=>{dirty=true;choices=new Map();$("tasks").replaceChildren(e("p","Notes changed. Rebuild to see current evidence.","warnings"));$("review").replaceChildren();$("ready").textContent="—";$("blocked").textContent="—";$("ignored").textContent="—";$("summary").textContent="Previous checklist withheld until rebuilt.";$("export").disabled=true;$("status").textContent="Notes changed. Rebuild before export."});
+$("export").addEventListener("click",()=>{if(dirty||!parsed||!parsed.tasks.length)return;const blob=new Blob([exportText(parsed,choices)],{type:"text/plain;charset=utf-8"});const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="handoff-checklist.txt";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);$("status").textContent="Checklist downloaded with all cited candidates and review lines."});
+load();
+</script></body></html>
